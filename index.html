@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #111, #000);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 50px;
+  backdrop-filter: blur(10px);
+}
+
+nav h1 {
+  color: #ff7a00;
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: #aaa;
+  margin-left: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+nav button:hover {
+  color: #ff7a00;
+}
+
+/* HERO */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 80px;
+  align-items: center;
+}
+
+.hero h2 {
+  font-size: 55px;
+  animation: fadeUp 1s ease forwards;
+}
+
+.hero span {
+  color: #ff7a00;
+  text-shadow: 0 0 20px rgba(255,122,0,0.5);
+}
+
+.hero p {
+  color: #aaa;
+  margin: 20px 0;
+  animation: fadeUp 1.5s ease forwards;
+}
+
+.hero button {
+  padding: 12px 25px;
+  background: linear-gradient(45deg, #ff7a00, #ffae42);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255,122,0,0.5);
+}
+
+.hero img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 0 50px rgba(255,122,0,0.2);
+  animation: fadeIn 2s ease;
+}
+
+/* SECTIONS */
+.section {
+  padding: 80px;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+/* CARDS */
+.grid {
+  display: grid;
+  gap: 30px;
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.4s;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 0 40px rgba(255,122,0,0.2);
+}
+
+.card img {
+  height: 200px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.price {
+  color: #ff7a00;
+}
+
+.card button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 10px;
+  background: linear-gradient(45deg, #ff7a00, #ffae42);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* REELS */
+video {
+  width: 100%;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+video:hover {
+  transform: scale(1.05);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #777;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from {opacity:0; transform: translateY(40px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+</style>
+</head>
+<body>
+    
+  <nav>
+  <h1>Savannah Luxe</h1>
+  <div>
+    <button onclick="show('home')">Home</button>
+    <button onclick="show('menu')">Menu</button>
+    <button onclick="show('reels')">Reels</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home">
+  <div class="hero">
+    <div>
+      <h2>Luxury Kenyan <br><span>Dining Experience</span></h2>
+      <p>Where culture meets elegance and flavor meets art.</p>
+      <button>Reserve Table</button>
+    </div>
+    <img src="https://images.unsplash.com/photo-1604908554025-9c9e1b5f1b28">
+  </div>
+</div>
+
+<div class="section">
+  <h2 class="title">Reserve a Table</h2>
+
+  <form onsubmit="reserve(event)">
+    <input type="text" placeholder="Your Name" required><br><br>
+    <input type="date" required><br><br>
+    <input type="time" required><br><br>
+    <input type="number" placeholder="Guests" required><br><br>
+
+    <button class="primary">Book Now</button>
+  </form>
+</div>
+
+<!-- MENU -->
+<div id="menu" class="section" style="display:none;">
+  <h2 class="title">Signature Dishes</h2>
+
+  <div class="grid grid-3">
+    <div class="card"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1"><div class="card-content"><h3>Nyama Choma</h3><p class="price">KES 1800</p><button onclick="pay()">M-Pesa</button></div></div>
+
+    <div class="card"><img src="https://images.unsplash.com/photo-1604908176997-43198a0fbb51"><div class="card-content"><h3>Pilau</h3><p class="price">KES 1200</p><button onclick="pay()">M-Pesa</button></div></div>
+
+    <div class="card"><img src="https://images.unsplash.com/photo-1604908811833-4bbcf4c4a7d0"><div class="card-content"><h3>Fish Curry</h3><p class="price">KES 1500</p><button onclick="pay()">M-Pesa</button></div></div>
+  </div>
+</div>
+
+<!-- REELS -->
+<div id="reels" class="section" style="display:none;">
+  <h2 class="title">Food Reels</h2>
+
+  <div class="grid grid-3">
+    <video src="https://www.w3schools.com/html/mov_bbb.mp4" controls></video>
+    <video src="https://www.w3schools.com/html/movie.mp4" controls></video>
+    <video src="https://www.w3schools.com/html/mov_bbb.mp4" controls></video>
+  </div>
+</div>
+
+<footer>
+  © 2026 Savannah Luxe • Nairobi
+</footer>
+
+<script>
+function show(page) {
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('menu').style.display = 'none';
+  document.getElementById('reels').style.display = 'none';
+
+  document.getElementById(page).style.display = 'block';
+
+  revealCards();
+}
+
+function pay() {
+  alert("M-Pesa integration coming soon 🚀");
+}
+
+// SCROLL ANIMATION
+function revealCards() {
+  document.querySelectorAll('.card').forEach((card, i) => {
+    setTimeout(() => {
+      card.classList.add('show');
+    }, i * 200);
+  });
+}
+</script>
+
+
+</body>
+</html>
